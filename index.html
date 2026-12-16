@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shot Cinema Production — Film Komedi, Drama & Konten Kreatif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #07090d;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .cinema-vignette {
+      background: radial-gradient(ellipse at 50% 35%, rgba(245, 158, 11, 0.06) 0%, rgba(14, 165, 233, 0.04) 38%, rgba(7, 9, 13, 0.92) 85%);
+    }
+  </style>
+</head>
+<body class="bg-[#07090D] text-[#F1F5F9] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07090D]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <a href="#beranda" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <!-- SVG Emblem SC Production -->
+        <svg viewBox="0 0 100 100" class="h-8 w-8 shrink-0" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" fill="#0E4D82" stroke="#FFFFFF" stroke-width="4" />
+          <path d="M5,52 A45,45 0 0,0 95,52 Z" fill="#0E7C86" />
+          <path d="M48 31 H25 C17 31 15 41 24 44 L40 48 C48 50 47 61 38 61 H14 L18 53 H36 C40 53 40 49 35 48 L20 44 C10 41 11 24 25 24 H52 Z" fill="#DC2626" />
+          <path d="M84 31 H57 C49 31 46 39 46 46 C46 55 51 61 61 61 H83 L79 53 H62 C56 53 54 49 54 46 C54 42 56 39 62 39 H84 Z" fill="#F59E0B" />
+          <text x="50" y="77" text-anchor="middle" fill="#0A194E" font-family="Outfit, sans-serif" font-weight="700" font-size="14">Production</text>
+        </svg>
+        <span class="font-display text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap">Shot Cinema</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
+        <a href="#beranda" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors whitespace-nowrap">Beranda</a>
+        <a href="#film-kami" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors whitespace-nowrap">Film Kami</a>
+        <a href="#layanan" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors whitespace-nowrap">Layanan</a>
+        <a href="#tentang" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors whitespace-nowrap">Tentang</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#kontak" class="hidden sm:inline-flex items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors whitespace-nowrap">
+          Ajukan Proyek
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu" class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#111622] text-slate-200">
+          ☰
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0C1017] px-4 py-4 space-y-2">
+      <a href="#beranda" class="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/5">Beranda</a>
+      <a href="#film-kami" class="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/5">Film Kami</a>
+      <a href="#layanan" class="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/5">Layanan</a>
+      <a href="#tentang" class="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/5">Tentang</a>
+      <a href="#kontak" class="block rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-semibold text-slate-950">Ajukan Proyek</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION + INTERACTIVE DIRECTOR VIEWFINDER -->
+    <section id="beranda" class="relative overflow-hidden border-b border-white/10 pt-10 pb-14 lg:pt-14 lg:pb-16">
+      <div class="cinema-vignette pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+          <!-- Left Narrative -->
+          <div class="flex flex-col justify-between lg:col-span-6 py-2">
+            <div>
+              <p class="text-sm font-medium tracking-wide text-slate-400">
+                Shot Cinema Production · Film Komedi · Drama · Konten Kreatif
+              </p>
+              <h1 class="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.08]">
+                Kreativitas Tanpa Batas dalam Setiap Bingkai
+              </h1>
+              <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
+                Rumah produksi film independen yang menghadirkan cerita jujur, hangat, dan berkarakter melalui layar komedi, drama panjang, film pendek, hingga konten kreatif digital.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="#film-kami" class="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition-colors">
+                  ▶ Tonton Film Karya Kami
+                </a>
+                <a href="#kontak" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#111622] px-5 py-3 text-sm font-medium text-slate-200 hover:bg-[#161C2A] transition-colors">
+                  Hubungi Kami
+                </a>
+              </div>
+            </div>
+            <blockquote class="mt-10 border-t border-white/10 pt-5 font-serif text-sm italic leading-relaxed text-slate-400">
+              “Komedi yang baik membuat penonton tertawa; drama yang kuat membuat mereka pulang membawa cerita.”
+              <footer class="mt-1.5 font-sans text-xs not-italic font-medium text-slate-500">
+                Raka Pratama · Sutradara Utama Shot Cinema Production
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Right Interactive Viewfinder -->
+          <div class="lg:col-span-6 flex flex-col">
+            <div class="flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#0C1017]">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#111622] px-4 py-3">
+                <div class="flex items-center gap-3 font-mono text-xs text-slate-300 tabular-nums">
+                  <span class="font-semibold text-amber-400">CAM A</span>
+                  <span class="text-slate-600">/</span>
+                  <span>24 FPS</span>
+                  <span class="text-slate-600">/</span>
+                  <span id="vfKelvin">3200K</span>
+                  <span class="text-slate-600">/</span>
+                  <span id="vfFocalText">50mm</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="toggleGridBtn" type="button" class="rounded-md bg-white/12 px-2.5 py-1.5 text-xs font-medium text-white">Grid</button>
+                  <button id="toggleScopeBtn" type="button" class="rounded-md bg-white/12 px-2.5 py-1.5 font-mono text-xs font-medium text-white">2.39:1</button>
+                </div>
+              </div>
+
+              <div class="relative flex min-h-[290px] flex-1 items-center justify-center overflow-hidden bg-[#07090D] p-6">
+                <div id="vfLightOverlay" class="pointer-events-none absolute inset-0 transition-all duration-300" style="background-image: radial-gradient(circle at 22% 22%, rgba(245, 158, 11, 0.28), transparent 55%), radial-gradient(circle at 82% 25%, rgba(225, 29, 72, 0.20), transparent 50%);"></div>
+
+                <div id="vfGridOverlay" class="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+                  <div class="border-r border-b border-white/[0.06]"></div><div class="border-r border-b border-white/[0.06]"></div><div class="border-b border-white/[0.06]"></div>
+                  <div class="border-r border-b border-white/[0.06]"></div><div class="border-r border-b border-white/[0.06]"></div><div class="border-b border-white/[0.06]"></div>
+                  <div class="border-r border-white/[0.06]"></div><div class="border-r border-white/[0.06]"></div><div></div>
+                </div>
+
+                <div id="vfScopeTop" class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-black transition-transform duration-200"></div>
+                <div id="vfScopeBottom" class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-black transition-transform duration-200"></div>
+
+                <div id="vfSubject" class="relative z-10 flex flex-col items-center text-center transition-transform duration-200 scale-105">
+                  <div class="flex h-32 w-32 items-center justify-center rounded-full border border-white/20 bg-[#0C1017] p-2 shadow-2xl">
+                    <svg viewBox="0 0 100 100" class="h-full w-full" aria-label="Logo SC Production">
+                      <circle cx="50" cy="50" r="47" fill="#0E4D82" stroke="#FFFFFF" stroke-width="3.5" />
+                      <path d="M5,52 A45,45 0 0,0 95,52 Z" fill="#0E7C86" />
+                      <path d="M48 31 H25 C17 31 15 41 24 44 L40 48 C48 50 47 61 38 61 H14 L18 53 H36 C40 53 40 49 35 48 L20 44 C10 41 11 24 25 24 H52 Z" fill="#DC2626" />
+                      <path d="M84 31 H57 C49 31 46 39 46 46 C46 55 51 61 61 61 H83 L79 53 H62 C56 53 54 49 54 46 C54 42 56 39 62 39 H84 Z" fill="#F59E0B" />
+                      <text x="50" y="77" text-anchor="middle" fill="#0A194E" font-family="Outfit, sans-serif" font-weight="700" font-size="14">Production</text>
+                    </svg>
+                  </div>
+                  <p id="vfSceneLabel" class="mt-4 font-mono text-xs font-medium tracking-wider text-amber-400">
+                    ADEGAN 14 · SENJA DI UJUNG JALAN
+                  </p>
+                  <p id="vfTakeLabel" class="mt-1 font-mono text-[11px] text-slate-400 tabular-nums">
+                    ROLL A004 · TAKE 01 · 1/48 SHUTTER
+                  </p>
+                </div>
+
+                <div id="vfClapFlash" class="pointer-events-none absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-150"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#111622] px-4 py-3">
+                <div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#07090D] p-1">
+                  <button type="button" data-mood="tungsten" class="mood-btn rounded-md bg-[#1B2333] px-2.5 py-1.5 text-xs font-medium text-white">Tungsten Drama</button>
+                  <button type="button" data-mood="komedi" class="mood-btn rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:text-white">Komedi Cerah</button>
+                  <button type="button" data-mood="noir" class="mood-btn rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:text-white">Misteri Noir</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center rounded-lg bg-[#07090D] p-1">
+                    <button type="button" data-focal="35mm" class="focal-btn rounded-md px-2 py-1 font-mono text-xs text-slate-400 hover:text-white">35mm</button>
+                    <button type="button" data-focal="50mm" class="focal-btn rounded-md bg-amber-500/20 px-2 py-1 font-mono text-xs text-amber-300">50mm</button>
+                    <button type="button" data-focal="85mm" class="focal-btn rounded-md px-2 py-1 font-mono text-xs text-slate-400 hover:text-white">85mm</button>
+                  </div>
+                  <button id="clapBtn" type="button" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25">
+                    🎬 Take 01
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof Strip -->
+        <div class="mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:grid-cols-4">
+          <div><p class="font-display text-2xl font-bold text-white tabular-nums sm:text-3xl">24</p><p class="text-sm font-medium text-slate-200">Film & Serial Dirilis</p><p class="text-xs text-slate-400">Sejak 2021 di Jakarta & Bandung</p></div>
+          <div><p class="font-display text-2xl font-bold text-white tabular-nums sm:text-3xl">18,4 Jt</p><p class="text-sm font-medium text-slate-200">Total Penonton Digital</p><p class="text-xs text-slate-400">Platform OTT & kanal resmi</p></div>
+          <div><p class="font-display text-2xl font-bold text-white tabular-nums sm:text-3xl">14</p><p class="text-sm font-medium text-slate-200">Penghargaan Festival</p><p class="text-xs text-slate-400">Film pendek & sinematografi</p></div>
+          <div><p class="font-display text-2xl font-bold text-white tabular-nums sm:text-3xl">48 Jam</p><p class="text-sm font-medium text-slate-200">Respons Pra-Produksi</p><p class="text-xs text-slate-400">Dari naskah ke jadwal syuting</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM CATALOG SECTION -->
+    <section id="film-kami" class="border-b border-white/10 py-16 lg:py-20">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="text-sm font-medium text-amber-400">Karya Terbaik</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Film & Karya Terbaru Kami</h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Pilih kategori atau klik Tonton Trailer untuk membuka Ruang Screening interaktif.
+            </p>
+          </div>
+          <input id="filmSearch" type="search" placeholder="Cari judul, genre, sutradara..." class="w-full lg:w-72 rounded-lg border border-white/12 bg-[#111622] px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div id="genreTabs" class="flex flex-wrap items-center gap-1.5 rounded-lg bg-[#111622] p-1">
+            <button type="button" data-filter="Semua" class="filter-tab rounded-md bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950">Semua Karya</button>
+            <button type="button" data-filter="Komedi" class="filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">Komedi</button>
+            <button type="button" data-filter="Drama" class="filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">Drama</button>
+            <button type="button" data-filter="Drama Misteri" class="filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">Drama Misteri</button>
+            <button type="button" data-filter="Konten Kreatif" class="filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">Konten Kreatif</button>
+            <button id="watchlistTabBtn" type="button" data-filter="Tersimpan" class="filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5 tabular-nums">Daftar Tonton (1)</button>
+          </div>
+          <p id="filmCountText" class="text-xs text-slate-400 tabular-nums"></p>
+        </div>
+
+        <div id="filmGrid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES & INTERACTIVE COLOR GRADING LAB -->
+    <section id="layanan" class="border-b border-white/10 py-16 lg:py-20">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-sm font-medium text-amber-400">Layanan Studio</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Dari Skrip Pertama Hingga Layar Akhir</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111622] p-6">
+            <div>
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-sm font-semibold text-amber-400">01.</span>
+                <span class="text-xs text-slate-400">Pra-Produksi hingga Layar</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">Produksi Film</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Layanan penuh pengembangan skenario, casting pemain, penyutradaraan, hingga syuting film komedi & drama.</p>
+            </div>
+            <button type="button" data-service="Film Komedi / Drama" class="service-cta mt-6 rounded-lg border border-white/12 bg-[#0C1017] px-4 py-2.5 text-left text-xs font-semibold text-slate-200 hover:border-amber-500/40 hover:text-amber-300">
+              Diskusikan Produksi Film →
+            </button>
+          </div>
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111622] p-6">
+            <div>
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-sm font-semibold text-amber-400">02.</span>
+                <span class="text-xs text-slate-400">Seri Web & Kampanye Visual</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">Konten Kreatif</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Seri web bersambung, iklan komersial naratif, video musik, dan konten digital orisinal berkarakter.</p>
+            </div>
+            <button type="button" data-service="Seri Web" class="service-cta mt-6 rounded-lg border border-white/12 bg-[#0C1017] px-4 py-2.5 text-left text-xs font-semibold text-slate-200 hover:border-amber-500/40 hover:text-amber-300">
+              Diskusikan Konten Kreatif →
+            </button>
+          </div>
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111622] p-6">
+            <div>
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-sm font-semibold text-amber-400">03.</span>
+                <span class="text-xs text-slate-400">Ritme, Warna & Tata Suara</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">Post-Produksi</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Editing gambar berorientasi emosi, color grading sinematik berbasis LUT khusus, sound design, dan VFX.</p>
+            </div>
+            <button type="button" data-service="Post-Produksi" class="service-cta mt-6 rounded-lg border border-white/12 bg-[#0C1017] px-4 py-2.5 text-left text-xs font-semibold text-slate-200 hover:border-amber-500/40 hover:text-amber-300">
+              Diskusikan Post-Produksi →
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab Color Grading -->
+        <div class="mt-12 overflow-hidden rounded-2xl border border-white/12 bg-[#0C1017]">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#111622] px-6 py-4">
+            <div>
+              <h3 class="font-display text-base font-bold text-white">Lab Kalibrasi Warna & Post-Produksi</h3>
+              <p class="text-xs text-slate-400">Uji langsung preset LUT dan parameter pencahayaan ruang editing Shot Cinema.</p>
+            </div>
+            <button id="lutResetBtn" type="button" class="rounded-lg border border-white/12 bg-[#0C1017] px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white">
+              Reset Kalibrasi
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="bg-[#07090D] p-6 lg:col-span-7">
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10">
+                <div id="lutPreviewStage" class="relative h-full w-full transition-[filter] duration-150" style="background-image: linear-gradient(165deg, #381B0F 0%, #0B0F17 100%);">
+                  <svg viewBox="0 0 640 360" class="h-full w-full" aria-hidden="true">
+                    <rect x="0" y="245" width="640" height="115" fill="#070A10" />
+                    <path d="M165 268 L195 170 L225 268" stroke="#141B29" stroke-width="5" fill="none" />
+                    <rect x="172" y="138" width="54" height="32" rx="4" fill="#182233" />
+                    <circle cx="432" cy="146" r="18" fill="#101520" />
+                    <path d="M408 245 L418 168 L448 168 L458 245 Z" fill="#101520" />
+                    <polygon points="110,45 162,72 152,115 96,88" fill="#F59E0B" fill-opacity="0.45" />
+                    <line x1="125" y1="95" x2="125" y2="265" stroke="#1E293B" stroke-width="4" />
+                  </svg>
+                </div>
+                <div id="lutGrainOverlay" class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.25)_1px,transparent_0)] [background-size:3px_3px]" style="opacity:0.18;"></div>
+                <div id="lutTelemetry" class="absolute top-3 left-3 right-3 flex justify-between font-mono text-[11px] text-slate-200 tabular-nums">
+                  <span>LUT: SC Warm Cinema</span><span>EXP 105% · CTR 108%</span>
+                </div>
+              </div>
+              <p id="lutDesc" class="mt-3 text-xs text-slate-400">Nada keemasan hangat untuk adegan drama intim dan dialog senja.</p>
+            </div>
+
+            <div class="border-t border-white/10 bg-[#111622] p-6 lg:col-span-5 lg:border-t-0 lg:border-l">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pilih Preset LUT</p>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" data-lut="warm" class="lut-btn rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-left text-xs font-medium text-amber-300">SC Warm Cinema</button>
+                <button type="button" data-lut="daylight" class="lut-btn rounded-lg border border-white/10 bg-[#0C1017] px-3 py-2 text-left text-xs font-medium text-slate-300">Komedi Daylight</button>
+                <button type="button" data-lut="teal" class="lut-btn rounded-lg border border-white/10 bg-[#0C1017] px-3 py-2 text-left text-xs font-medium text-slate-300">Teal & Amber</button>
+                <button type="button" data-lut="noir" class="lut-btn rounded-lg border border-white/10 bg-[#0C1017] px-3 py-2 text-left text-xs font-medium text-slate-300">Noir Monokrom</button>
+              </div>
+              <div class="mt-6 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs"><span>Exposure</span><span id="expVal" class="font-mono text-slate-400 tabular-nums">105%</span></div>
+                  <input id="expSlider" type="range" min="70" max="140" value="105" class="mt-1.5 h-1.5 w-full cursor-pointer accent-amber-500" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs"><span>Contrast</span><span id="ctrVal" class="font-mono text-slate-400 tabular-nums">108%</span></div>
+                  <input id="ctrSlider" type="range" min="75" max="150" value="108" class="mt-1.5 h-1.5 w-full cursor-pointer accent-amber-500" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs"><span>Tekstur Film Grain</span><span id="grnVal" class="font-mono text-slate-400 tabular-nums">18%</span></div>
+                  <input id="grnSlider" type="range" min="0" max="45" value="18" class="mt-1.5 h-1.5 w-full cursor-pointer accent-amber-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & ESTIMATOR -->
+    <section id="tentang" class="border-b border-white/10 py-16 lg:py-20">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <p class="text-sm font-medium text-amber-400">Siapa Kami</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Tentang Shot Cinema Production</h2>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">
+          Kami adalah rumah produksi film independen yang berdedikasi menciptakan karya sinematik berkualitas tinggi melalui Film Komedi, Drama, Film Pendek, serta Konten Kreatif digital.
+        </p>
+
+        <div class="mt-10 overflow-hidden rounded-2xl border border-white/12 bg-[#0C1017]">
+          <div class="border-b border-white/10 bg-[#111622] px-6 py-4">
+            <h3 class="font-display text-base font-bold text-white">Simulasi Jadwal & Skala Produksi</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-8 p-6 lg:grid-cols-12">
+            <div class="space-y-5 lg:col-span-7">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Format Karya</p>
+                <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <button type="button" data-fmt="Film Pendek" class="fmt-btn rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-300">Film Pendek</button>
+                  <button type="button" data-fmt="Seri Web" class="fmt-btn rounded-lg border border-white/10 bg-[#111622] px-3 py-2 text-xs font-medium text-slate-300">Seri Web</button>
+                  <button type="button" data-fmt="Iklan Komersial" class="fmt-btn rounded-lg border border-white/10 bg-[#111622] px-3 py-2 text-xs font-medium text-slate-300">Iklan Komersial</button>
+                  <button type="button" data-fmt="Film Panjang" class="fmt-btn rounded-lg border border-white/10 bg-[#111622] px-3 py-2 text-xs font-medium text-slate-300">Film Panjang</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold uppercase tracking-wider text-slate-400">2. Hari Syuting</span>
+                  <span id="estDaysVal" class="font-mono font-semibold text-amber-400 tabular-nums">4 Hari</span>
+                </div>
+                <input id="estDaysSlider" type="range" min="1" max="14" value="4" class="mt-2 h-1.5 w-full cursor-pointer accent-amber-500" />
+              </div>
+            </div>
+            <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#111622] p-6 lg:col-span-5">
+              <div class="grid grid-cols-2 gap-4">
+                <div><p class="text-xs text-slate-400">Total Linimasa</p><p id="estWeeksOut" class="mt-1 font-display text-2xl font-bold text-white tabular-nums">5 Minggu</p></div>
+                <div><p class="text-xs text-slate-400">Kisaran Anggaran</p><p id="estBudgetOut" class="mt-1 font-display text-2xl font-bold text-amber-400 tabular-nums">Rp71–87 Jt</p></div>
+              </div>
+              <button id="applyEstimateBtn" type="button" class="mt-6 w-full rounded-lg bg-amber-500 px-4 py-3 text-xs font-semibold text-slate-950 hover:bg-amber-400">
+                Gunakan Ringkasan ke Formulir →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="kontak" class="py-16 lg:py-20">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="text-sm font-medium text-amber-400">Hubungi Kami</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Wujudkan Cerita Anda Bersama Kami</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">Jl. Kemang Timur Raya No. 48, Jakarta Selatan · halo@shotcinema.id · +62 812 9400 7821</p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="rounded-2xl border border-white/12 bg-[#111622] p-6 sm:p-8" novalidate>
+              <h3 class="font-display text-xl font-bold text-white">Formulir Pengajuan Proyek</h3>
+              <div id="formFeedback" class="hidden mt-4 rounded-xl border px-4 py-3 text-xs font-medium"></div>
+              <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="cName" class="block text-xs font-medium text-slate-300">Nama Lengkap</label>
+                  <input id="cName" type="text" placeholder="Contoh: Bagas Maulana" class="mt-1.5 w-full rounded-lg border border-white/12 bg-[#0C1017] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cEmail" class="block text-xs font-medium text-slate-300">Alamat Email</label>
+                  <input id="cEmail" type="email" placeholder="nama@perusahaan.id" class="mt-1.5 w-full rounded-lg border border-white/12 bg-[#0C1017] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+              </div>
+              <div class="mt-4">
+                <label for="cType" class="block text-xs font-medium text-slate-300">Jenis Produksi</label>
+                <select id="cType" class="mt-1.5 w-full rounded-lg border border-white/12 bg-[#0C1017] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+                  <option value="Film Komedi / Drama">Film Komedi / Drama</option>
+                  <option value="Film Pendek">Film Pendek</option>
+                  <option value="Seri Web">Seri Web & Konten Kreatif</option>
+                  <option value="Iklan Komersial">Iklan Komersial</option>
+                  <option value="Film Panjang">Film Panjang</option>
+                  <option value="Post-Produksi">Post-Produksi & Color Grading</option>
+                </select>
+              </div>
+              <div class="mt-4">
+                <label for="cMessage" class="block text-xs font-medium text-slate-300">Ringkasan Ide / Kebutuhan</label>
+                <textarea id="cMessage" rows="4" placeholder="Ceritakan konsep cerita atau kebutuhan produksi Anda..." class="mt-1.5 w-full rounded-lg border border-white/12 bg-[#0C1017] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="mt-6 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400">
+                Kirim Pengajuan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#07090D] py-8 text-center text-xs text-slate-500">
+    © 2026 Shot Cinema Production · Film Komedi · Drama · Konten Kreatif
+  </footer>
+
+  <!-- SCREENING ROOM MODAL -->
+  <div id="screeningModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0C1017]">
+      <div class="flex items-center justify-between border-b border-white/10 bg-[#111622] px-5 py-3.5">
+        <div>
+          <p id="modalGenre" class="text-xs font-medium text-amber-400"></p>
+          <h3 id="modalTitle" class="font-display text-lg font-bold text-white"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="rounded-lg border border-white/12 bg-[#0C1017] px-3 py-1.5 text-xs text-slate-300 hover:text-white">Tutup ✕</button>
+      </div>
+      <div class="relative bg-black">
+        <canvas id="trailerCanvas" width="760" height="360" class="block aspect-[2/1] w-full object-cover"></canvas>
+        <div class="pointer-events-none absolute inset-x-6 bottom-3 text-center">
+          <p id="modalSubtitle" class="inline-block rounded bg-black/75 px-3 py-1 font-serif text-sm italic text-slate-100"></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#111622] px-5 py-3">
+        <div class="flex items-center gap-2">
+          <button id="modalPlayBtn" type="button" class="rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950">Jeda</button>
+          <button id="modalRestartBtn" type="button" class="rounded-lg border border-white/12 bg-[#0C1017] px-3 py-2 text-xs text-slate-300">Ulang</button>
+        </div>
+        <span id="modalTimecode" class="font-mono text-xs text-slate-300 tabular-nums">00:00:00:00 / 00:00:18:00</span>
+      </div>
+      <div class="p-6">
+        <p id="modalSynopsis" class="text-sm leading-relaxed text-slate-200"></p>
+        <p id="modalCredits" class="mt-3 text-xs text-slate-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FILMS = [
+      {
+        id: 'lucu-tapi-serius',
+        title: 'Lucu Tapi Serius',
+        genre: 'Komedi',
+        group: 'Komedi',
+        year: 2024,
+        duration: '96 Menit',
+        director: 'Raka Pratama',
+        logline: 'Empat sahabat kru panggung menyelamatkan teater tua lewat dokumenter palsu yang berakhir jujur.',
+        synopsis: 'Ketika gedung teater komunitas terancam disita, Bagas dan rekannya merekam proyek fiktif untuk menarik sponsor.',
+        bgTop: '#331A08', bgBottom: '#0B0F17', accent: '#F59E0B',
+        cues: [
+          { t: 0, loc: 'INT. TEATER MERDEKA - PAGI', cap: '"Pokoknya di depan investor, kita kelihatan seperti studio besar."' },
+          { t: 6, loc: 'EXT. GANG STUDIO - SIANG', cap: '"Mikrofonnya masuk frame lagi! Pakai gagang sapu?"' },
+          { t: 12, loc: 'INT. RUANG PROYEKTOR - MALAM', cap: '"Kadang lelucon terbaik lahir dari rencana yang berantakan."' }
+        ]
+      },
+      {
+        id: 'senja-di-ujung-jalan',
+        title: 'Senja di Ujung Jalan',
+        genre: 'Drama',
+        group: 'Drama',
+        year: 2024,
+        duration: '108 Menit',
+        director: 'Siti Rahmawati',
+        logline: 'Pertemuan tak terduga di terminal membuka surat-surat lama yang tak terkirim sepuluh tahun.',
+        synopsis: 'Damar kembali ke kota pesisir dan bertemu Laras di bawah langit senja, merangkai masa lalu yang tersimpan.',
+        bgTop: '#2E1418', bgBottom: '#0A0D14', accent: '#E11D48',
+        cues: [
+          { t: 0, loc: 'EXT. PELABUHAN LAMA - SENJA', cap: '"Kereta terakhir selalu lewat tepat sebelum lampu jalan menyala."' },
+          { t: 6, loc: 'INT. KAFE STASIUN - PETANG', cap: '"Kalau surat itu sampai sepuluh tahun lalu, apa kita masih di sini?"' },
+          { t: 12, loc: 'EXT. JALAN PESISIR - MALAM', cap: '"Kita tidak bisa mengulang waktu, tapi kita bisa memilih cara pulang."' }
+        ]
+      },
+      {
+        id: 'ketawa-ketiwi-kota',
+        title: 'Ketawa Ketiwi Kota',
+        genre: 'Komedi / Drama',
+        group: 'Komedi',
+        year: 2024,
+        duration: '88 Menit',
+        director: 'Fajar Nugroho',
+        logline: 'Kisah hangat lima penghuni kos Jakarta berpacu dengan tagihan bulanan dan mimpi masing-masing.',
+        synopsis: 'Lima tetangga kamar kos saling menertawakan nasib di tengah kota sebelum menemukan arti keluarga.',
+        bgTop: '#0F2738', bgBottom: '#080C14', accent: '#06B6D4',
+        cues: [
+          { t: 0, loc: 'EXT. ATAP KOS - MALAM', cap: '"Listrik boleh padam, tapi cicilan tetap jalan terus."' },
+          { t: 6, loc: 'INT. WARUNG KOPI - DINI HARI', cap: '"Kota ini keras, makanya kita butuh teman menertawakan hari Senin."' },
+          { t: 12, loc: 'EXT. JEMBATAN - SUBUH', cap: '"Besok kita coba lagi, dengan kopi yang lebih kental."' }
+        ]
+      },
+      {
+        id: 'bayangan-masa-lalu',
+        title: 'Bayangan Masa Lalu',
+        genre: 'Drama Misteri',
+        group: 'Drama Misteri',
+        year: 2025,
+        duration: '112 Menit',
+        director: 'Raka Pratama',
+        logline: 'Arsiparis film menemukan gulungan seluloid tak tercatat yang merekam insiden hilangnya sutradara.',
+        synopsis: 'Saat merestorasi ruang arsip lama, Arya menemukan tiga rol film 16mm tanpa label penuh rahasia.',
+        bgTop: '#0D2229', bgBottom: '#06080D', accent: '#0EA5E9',
+        cues: [
+          { t: 0, loc: 'INT. RUANG ARSIP - MALAM', cap: '"Rol ketiga ini tidak pernah masuk katalog resmi studio."' },
+          { t: 6, loc: 'INT. KAMAR GELAP - TENGAH MALAM', cap: '"Perhatikan bayangan di belakang kamera. Itu bukan kru kita."' },
+          { t: 12, loc: 'INT. STUDIO TUA - DINI HARI', cap: '"Kamera tidak pernah berbohong, hanya manusianya yang lupa."' }
+        ]
+      },
+      {
+        id: 'ritme-jalanan',
+        title: 'Ritme Jalanan Nusantara',
+        genre: 'Konten Kreatif',
+        group: 'Konten Kreatif',
+        year: 2025,
+        duration: '12 Menit',
+        director: 'Fajar Nugroho',
+        logline: 'Seri visual ritmis memadukan suara bengkel, pasar subuh, dan musisi jalanan dalam 4K.',
+        synopsis: 'Eksperimen audio-visual tanpa narasi panjang yang merangkai detak jantung kota menjadi simfoni visual.',
+        bgTop: '#162338', bgBottom: '#07090D', accent: '#38BDF8',
+        cues: [
+          { t: 0, loc: 'EXT. PASAR SUBUH - 04:15 WIB', cap: '[Ritme perkusi panci & langkah pedagang berpadu dalam 120fps]' },
+          { t: 6, loc: 'EXT. STASIUN KOTA - 07:00 WIB', cap: '[Komposisi cahaya pagi membelah peron dan petikan akustik]' },
+          { t: 12, loc: 'EXT. TAMAN KOTA - SENJA', cap: '[Setiap kota punya detak jantungnya sendiri]' }
+        ]
+      }
+    ];
+
+    // Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Viewfinder Controls
+    let takeCount = 1;
+    let showGrid = true;
+    let showScope = true;
+    const moods = {
+      tungsten: { k: '3200K', s: 'ADEGAN 14 · SENJA DI UJUNG JALAN', bg: 'radial-gradient(circle at 22% 22%, rgba(245, 158, 11, 0.28), transparent 55%), radial-gradient(circle at 82% 25%, rgba(225, 29, 72, 0.20), transparent 50%)' },
+      komedi: { k: '5600K', s: 'ADEGAN 07 · LUCU TAPI SERIUS', bg: 'radial-gradient(circle at 24% 20%, rgba(14, 165, 233, 0.28), transparent 58%), radial-gradient(circle at 78% 28%, rgba(245, 158, 11, 0.22), transparent 50%)' },
+      noir: { k: '4100K', s: 'ADEGAN 29 · BAYANGAN MASA LALU', bg: 'radial-gradient(circle at 18% 18%, rgba(6, 182, 212, 0.22), transparent 52%), radial-gradient(circle at 85% 75%, rgba(225, 29, 72, 0.16), transparent 48%)' }
+    };
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = moods[btn.dataset.mood];
+        document.getElementById('vfKelvin').textContent = m.k;
+        document.getElementById('vfSceneLabel').textContent = m.s;
+        document.getElementById('vfLightOverlay').style.backgroundImage = m.bg;
+        document.querySelectorAll('.mood-btn').forEach(b => {
+          b.className = 'mood-btn rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:text-white';
+        });
+        btn.className = 'mood-btn rounded-md bg-[#1B2333] px-2.5 py-1.5 text-xs font-medium text-white';
+      });
+    });
+
+    document.querySelectorAll('.focal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.focal;
+        document.getElementById('vfFocalText').textContent = f;
+        const sub = document.getElementById('vfSubject');
+        sub.classList.remove('scale-100', 'scale-105', 'scale-110');
+        sub.classList.add(f === '35mm' ? 'scale-100' : f === '50mm' ? 'scale-105' : 'scale-110');
+        document.querySelectorAll('.focal-btn').forEach(b => {
+          b.className = 'focal-btn rounded-md px-2 py-1 font-mono text-xs text-slate-400 hover:text-white';
+        });
+        btn.className = 'focal-btn rounded-md bg-amber-500/20 px-2 py-1 font-mono text-xs text-amber-300';
+      });
+    });
+
+    document.getElementById('toggleGridBtn').addEventListener('click', (e) => {
+      showGrid = !showGrid;
+      document.getElementById('vfGridOverlay').classList.toggle('hidden', !showGrid);
+      e.target.classList.toggle('bg-white/12', showGrid);
+    });
+
+    document.getElementById('toggleScopeBtn').addEventListener('click', (e) => {
+      showScope = !showScope;
+      document.getElementById('vfScopeTop').classList.toggle('-translate-y-full', !showScope);
+      document.getElementById('vfScopeBottom').classList.toggle('translate-y-full', !showScope);
+      e.target.classList.toggle('bg-white/12', showScope);
+    });
+
+    document.getElementById('clapBtn').addEventListener('click', () => {
+      takeCount = takeCount >= 99 ? 1 : takeCount + 1;
+      const p = String(takeCount).padStart(2, '0');
+      document.getElementById('clapBtn').textContent = `🎬 Take ${p}`;
+      document.getElementById('vfTakeLabel').textContent = `ROLL A004 · TAKE ${p} · 1/48 SHUTTER`;
+      const flash = document.getElementById('vfClapFlash');
+      flash.style.opacity = '1';
+      setTimeout(() => { flash.style.opacity = '0'; }, 140);
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(260, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.06);
+        g.gain.setValueAtTime(0.25, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.07);
+      } catch {}
+    });
+
+    // Film Catalog & Watchlist
+    let watchlist = JSON.parse(localStorage.getItem('sc_watchlist') || '["lucu-tapi-serius"]');
+    let activeFilter = 'Semua';
+    let searchTerm = '';
+
+    function renderFilms() {
+      const grid = document.getElementById('filmGrid');
+      const filtered = FILMS.filter(f => {
+        if (activeFilter === 'Tersimpan' && !watchlist.includes(f.id)) return false;
+        if (activeFilter !== 'Semua' && activeFilter !== 'Tersimpan' && f.group !== activeFilter) return false;
+        if (searchTerm) {
+          const q = searchTerm.toLowerCase();
+          return f.title.toLowerCase().includes(q) || f.genre.toLowerCase().includes(q) || f.director.toLowerCase().includes(q);
+        }
+        return true;
+      });
+      document.getElementById('filmCountText').textContent = `Menampilkan ${filtered.length} dari ${FILMS.length} produksi`;
+      document.getElementById('watchlistTabBtn').textContent = `Daftar Tonton (${watchlist.length})`;
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'col-span-full rounded-2xl border border-white/10 bg-[#111622] p-10 text-center text-sm text-slate-400';
+        empty.textContent = 'Belum ada karya yang cocok dengan filter pencarian Anda.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(film => {
+        const saved = watchlist.includes(film.id);
+        const card = document.createElement('article');
+        card.className = 'flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111622]';
+        card.innerHTML = `
+          <div class="relative aspect-[16/10] w-full flex items-end p-4" style="background: linear-gradient(160deg, ${film.bgTop} 0%, ${film.bgBottom} 100%)">
+            <div class="flex w-full justify-between font-mono text-[11px] text-slate-300">
+              <span>SHOT CINEMA</span><span>${film.year}</span>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <p class="text-xs text-slate-400"><span class="font-medium text-amber-400">${film.genre}</span> · ${film.year} · ${film.duration}</p>
+              <h3 class="mt-2 font-display text-xl font-bold text-white">${film.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">${film.logline}</p>
+            </div>
+            <div class="mt-5 flex gap-2 border-t border-white/10 pt-4">
+              <button type="button" data-play="${film.id}" class="flex-1 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400">▶ Tonton Trailer</button>
+              <button type="button" data-save="${film.id}" class="rounded-lg border px-3 py-2 text-xs font-medium ${saved ? 'border-amber-500/40 bg-amber-500/15 text-amber-300' : 'border-white/12 bg-[#0C1017] text-slate-300'}">${saved ? '✓ Tersimpan' : 'Simpan'}</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-save]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.save;
+          watchlist = watchlist.includes(id) ? watchlist.filter(x => x !== id) : [...watchlist, id];
+          localStorage.setItem('sc_watchlist', JSON.stringify(watchlist));
+          renderFilms();
+        });
+      });
+
+      grid.querySelectorAll('[data-play]').forEach(btn => {
+        btn.addEventListener('click', () => openScreeningModal(FILMS.find(x => x.id === btn.dataset.play)));
+      });
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeFilter = tab.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.className = 'filter-tab rounded-md px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/5';
+        });
+        tab.className = 'filter-tab rounded-md bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950';
+        renderFilms();
+      });
+    });
+
+    document.getElementById('filmSearch').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderFilms();
+    });
+    renderFilms();
+
+    // Screening Room Canvas Player
+    let modalFilm = null;
+    let modalPlaying = false;
+    let modalTime = 0;
+    let rafId = 0;
+    let lastTick = 0;
+
+    function drawTrailerFrame() {
+      if (!modalFilm) return;
+      const canvas = document.getElementById('trailerCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const cue = modalFilm.cues.slice().reverse().find(c => modalTime >= c.t) || modalFilm.cues[0];
+
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, modalFilm.bgTop);
+      g.addColorStop(1, modalFilm.bgBottom);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      const beamX = w * (0.2 + (modalTime / 18) * 0.6);
+      const rg = ctx.createRadialGradient(beamX, h * 0.3, 12, beamX, h * 0.35, w * 0.5);
+      rg.addColorStop(0, modalFilm.accent + '66');
+      rg.addColorStop(1, 'transparent');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#050608';
+      ctx.fillRect(0, 0, w, 32);
+      ctx.fillRect(0, h - 42, w, 42);
+      ctx.fillStyle = 'rgba(226,232,240,0.85)';
+      ctx.font = '500 11px JetBrains Mono, monospace';
+      ctx.fillText(cue.loc, 18, 20);
+
+      document.getElementById('modalSubtitle').textContent = cue.cap;
+      const sec = Math.floor(modalTime);
+      const frm = Math.floor((modalTime - sec) * 24);
+      document.getElementById('modalTimecode').textContent = `00:00:${String(sec).padStart(2,'0')}:${String(frm).padStart(2,'0')} / 00:00:18:00`;
+    }
+
+    function tickTrailer(now) {
+      if (!modalPlaying) return;
+      modalTime = (modalTime + (now - lastTick) / 1000) % 18;
+      lastTick = now;
+      drawTrailerFrame();
+      rafId = requestAnimationFrame(tickTrailer);
+    }
+
+    function openScreeningModal(film) {
+      modalFilm = film;
+      modalTime = 0;
+      modalPlaying = true;
+      document.getElementById('modalGenre').textContent = `Ruang Screening · ${film.genre}`;
+      document.getElementById('modalTitle').textContent = film.title;
+      document.getElementById('modalSynopsis').textContent = film.synopsis;
+      document.getElementById('modalCredits').textContent = `Sutradara: ${film.director} · Rilis: ${film.year} · Durasi: ${film.duration}`;
+      document.getElementById('modalPlayBtn').textContent = 'Jeda';
+      document.getElementById('screeningModal').classList.remove('hidden');
+      document.getElementById('screeningModal').classList.add('flex');
+      lastTick = performance.now();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tickTrailer);
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      modalPlaying = false;
+      cancelAnimationFrame(rafId);
+      document.getElementById('screeningModal').classList.add('hidden');
+      document.getElementById('screeningModal').classList.remove('flex');
+    });
+
+    document.getElementById('modalPlayBtn').addEventListener('click', (e) => {
+      modalPlaying = !modalPlaying;
+      e.target.textContent = modalPlaying ? 'Jeda' : 'Putar';
+      if (modalPlaying) { lastTick = performance.now(); rafId = requestAnimationFrame(tickTrailer); }
+    });
+
+    document.getElementById('modalRestartBtn').addEventListener('click', () => {
+      modalTime = 0; modalPlaying = true;
+      document.getElementById('modalPlayBtn').textContent = 'Jeda';
+      lastTick = performance.now();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tickTrailer);
+    });
+
+    // Color Grading Lab
+    const luts = {
+      warm: { name: 'SC Warm Cinema', desc: 'Nada keemasan hangat untuk adegan drama intim dan dialog senja.', bg: 'linear-gradient(165deg, #381B0F 0%, #0B0F17 100%)', sat: 112, sep: 14 },
+      daylight: { name: 'Komedi Daylight', desc: 'Kontras bersih dan warna kulit segar untuk komedi situasi.', bg: 'linear-gradient(165deg, #16344A 0%, #0D131F 100%)', sat: 120, sep: 0 },
+      teal: { name: 'Teal & Amber', desc: 'Pemisahan warna kulit hangat dengan bayangan biru kehijauan.', bg: 'linear-gradient(165deg, #0E2E36 0%, #070B12 100%)', sat: 118, sep: 8 },
+      noir: { name: 'Noir Monokrom', desc: 'Hitam-putih kontras tinggi untuk adegan misteri dan arsip.', bg: 'linear-gradient(165deg, #1E242E 0%, #06070A 100%)', sat: 0, sep: 6 }
+    };
+    let currentLut = 'warm';
+
+    function updateLut() {
+      const exp = document.getElementById('expSlider').value;
+      const ctr = document.getElementById('ctrSlider').value;
+      const grn = document.getElementById('grnSlider').value;
+      const l = luts[currentLut];
+      const stage = document.getElementById('lutPreviewStage');
+      stage.style.backgroundImage = l.bg;
+      stage.style.filter = `brightness(${exp}%) contrast(${ctr}%) saturate(${l.sat}%) sepia(${l.sep}%)`;
+      document.getElementById('lutGrainOverlay').style.opacity = grn / 100;
+      document.getElementById('expVal').textContent = `${exp}%`;
+      document.getElementById('ctrVal').textContent = `${ctr}%`;
+      document.getElementById('grnVal').textContent = `${grn}%`;
+      document.getElementById('lutDesc').textContent = l.desc;
+      document.getElementById('lutTelemetry').innerHTML = `<span>LUT: ${l.name}</span><span>EXP ${exp}% · CTR ${ctr}%</span>`;
+    }
+
+    document.querySelectorAll('.lut-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLut = btn.dataset.lut;
+        document.querySelectorAll('.lut-btn').forEach(b => {
+          b.className = 'lut-btn rounded-lg border border-white/10 bg-[#0C1017] px-3 py-2 text-left text-xs font-medium text-slate-300';
+        });
+        btn.className = 'lut-btn rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-left text-xs font-medium text-amber-300';
+        updateLut();
+      });
+    });
+    ['expSlider', 'ctrSlider', 'grnSlider'].forEach(id => document.getElementById(id).addEventListener('input', updateLut));
+    document.getElementById('lutResetBtn').addEventListener('click', () => {
+      currentLut = 'warm';
+      document.getElementById('expSlider').value = 105;
+      document.getElementById('ctrSlider').value = 108;
+      document.getElementById('grnSlider').value = 18;
+      updateLut();
+    });
+
+    // Estimator + Form Handoff
+    let estFmt = 'Film Pendek';
+    const fmtBase = {
+      'Film Pendek': { w: 4, b: 35 },
+      'Seri Web': { w: 7, b: 75 },
+      'Iklan Komersial': { w: 3, b: 45 },
+      'Film Panjang': { w: 13, b: 180 }
+    };
+
+    function updateEstimate() {
+      const days = Number(document.getElementById('estDaysSlider').value);
+      const base = fmtBase[estFmt];
+      const weeks = base.w + Math.ceil(days / 5);
+      const minB = base.b + days * 9;
+      const maxB = Math.round(minB * 1.22);
+      document.getElementById('estDaysVal').textContent = `${days} Hari`;
+      document.getElementById('estWeeksOut').textContent = `${weeks} Minggu`;
+      document.getElementById('estBudgetOut').textContent = `Rp${minB}–${maxB} Jt`;
+    }
+
+    document.querySelectorAll('.fmt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        estFmt = btn.dataset.fmt;
+        document.querySelectorAll('.fmt-btn').forEach(b => {
+          b.className = 'fmt-btn rounded-lg border border-white/10 bg-[#111622] px-3 py-2 text-xs font-medium text-slate-300';
+        });
+        btn.className = 'fmt-btn rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-300';
+        updateEstimate();
+      });
+    });
+    document.getElementById('estDaysSlider').addEventListener('input', updateEstimate);
+    document.getElementById('applyEstimateBtn').addEventListener('click', () => {
+      const days = document.getElementById('estDaysSlider').value;
+      const weeks = document.getElementById('estWeeksOut').textContent;
+      const budget = document.getElementById('estBudgetOut').textContent;
+      document.getElementById('cType').value = estFmt;
+      document.getElementById('cMessage').value = `Rencana Produksi: ${estFmt}, ${days} hari syuting. Estimasi linimasa ${weeks} (${budget}).`;
+      document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.service-cta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('cType').value = btn.dataset.service;
+        document.getElementById('cMessage').value = `Saya ingin mendiskusikan layanan ${btn.dataset.service} bersama tim Shot Cinema Production.`;
+        document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Contact Form Validation
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMessage').value.trim();
+      const fb = document.getElementById('formFeedback');
+      fb.classList.remove('hidden', 'border-rose-500/40', 'bg-rose-500/10', 'text-rose-200', 'border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+
+      if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 10) {
+        fb.classList.add('border-rose-500/40', 'bg-rose-500/10', 'text-rose-200');
+        fb.textContent = 'Mohon lengkapi nama, email valid, dan ringkasan ide minimal 10 karakter.';
+        return;
+      }
+
+      fb.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+      fb.textContent = 'Ringkasan proyek berhasil dicatat! Tim Shot Cinema Production akan menghubungi Anda dalam 48 jam kerja.';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
